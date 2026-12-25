@@ -1,16 +1,14 @@
 const {test, beforeEach, mock} = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const crossFetch = require('cross-fetch');
 const {mockFetch} = require('../fixtures/mock-fetch.js');
-mock.method(crossFetch, 'fetch', mockFetch);
+mock.method(globalThis, 'fetch', mockFetch);
 
 const srcDirectory = path.join(__dirname, '../../src/');
 
 beforeEach(() => {
     // reset the metadata container to ensure the tests don't interfere with each other
     // but this also means we need to `require` inside the tests
-    /* eslint-disable global-require */
     for (const id of Object.keys(require.cache)) {
         if (id.startsWith(srcDirectory)) {
             delete require.cache[id];

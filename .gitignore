@@ -3,6 +3,7 @@
 
 # NPM
 /node_modules
+/dist/
 npm-*
 
 # Testing
@@ -11,6 +12,3 @@ npm-*
 
 # IDEA
 /.idea
-
-# Build
-/dist
